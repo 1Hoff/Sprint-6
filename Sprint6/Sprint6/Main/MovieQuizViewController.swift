@@ -73,9 +73,12 @@ final class MovieQuizViewController: UIViewController, QuestionFactoryDelegate {
         
         
     func didLoadDataFromServer() {
-            activityIndicator.stopAnimating()
-            questionFactory?.requestNextQuestion()
+        DispatchQueue.main.async { [weak self] in
+            self?.activityIndicator.stopAnimating()
+            self?.activityIndicator.isHidden = true // На всякий случай скрываем принудительно
+            self?.questionFactory?.requestNextQuestion()
         }
+    }
 
     func didFailToLoadData(with error: Error) {
         showNetworkError(message: error.localizedDescription)
